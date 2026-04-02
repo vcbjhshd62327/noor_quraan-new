@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor Islam</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+button {
+    width: 80%;
+    padding: 15px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #00c9a7;
+    color: white;
+    font-size: 18px;
+}
+
+.section {
+    display: none;
+    padding: 20px;
+}
+
+.active {
+    display: block;
+}
+
+.counter {
+    font-size: 40px;
+    margin: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌙 Noor Islam</header>
+
+<div id="main">
+    <button onclick="showSection('quran')">📖 القرآن الكريم</button>
+    <button onclick="showSection('azkar')">🕌 الأذكار</button>
+    <button onclick="showSection('dua')">🤲 أدعية</button>
+    <button onclick="showSection('tasbeeh')">📿 تسبيح</button>
+</div>
+
+<!-- القرآن -->
+<div id="quran" class="section">
+    <h2>📖 القرآن الكريم</h2>
+    <p>سورة الفاتحة</p>
+    <p>
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>
+        الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ<br>
+        الرَّحْمَٰنِ الرَّحِيمِ<br>
+        مَالِكِ يَوْمِ الدِّينِ<br>
+        إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ<br>
+        اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ
+    </p>
+    <button onclick="goHome()">⬅ رجوع</button>
+</div>
+
+<!-- الأذكار -->
+<div id="azkar" class="section">
+    <h2>🕌 أذكار الصباح</h2>
+    <p>اللّهـمَّ أَنْتَ رَبِّـي لا إلهَ إلاّ أَنْتَ...</p>
+    <p>رضيت بالله رباً وبالإسلام ديناً...</p>
+    <button onclick="goHome()">⬅ رجوع</button>
+</div>
+
+<!-- الأدعية -->
+<div id="dua" class="section">
+    <h2>🤲 أدعية</h2>
+    <p>اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب</p>
+    <p>اللهم ارزقني النجاح والتوفيق</p>
+    <button onclick="goHome()">⬅ رجوع</button>
+</div>
+
+<!-- التسبيح -->
+<div id="tasbeeh" class="section">
+    <h2>📿 تسبيح</h2>
+    <div class="counter" id="count">0</div>
+    <button onclick="increment()">سبح</button>
+    <button onclick="reset()">إعادة</button>
+    <button onclick="goHome()">⬅ رجوع</button>
+</div>
+
+<script>
+function showSection(id) {
+    document.getElementById("main").style.display = "none";
+    let sections = document.querySelectorAll(".section");
+    sections.forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function goHome() {
+    document.getElementById("main").style.display = "block";
+    let sections = document.querySelectorAll(".section");
+    sections.forEach(sec => sec.classList.remove("active"));
+}
+
+let count = 0;
+
+function increment() {
+    count++;
+    document.getElementById("count").innerText = count;
+}
+
+function reset() {
+    count = 0;
+    document.getElementById("count").innerText = count;
+}
+</script>
+
+</body>
+</html>
